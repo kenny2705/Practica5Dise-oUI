@@ -7,6 +7,8 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import android.content.Intent
+import android.widget.Button
 
 class detalle_pelicula : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -23,6 +25,21 @@ class detalle_pelicula : AppCompatActivity() {
             iv_pelicula_image.setImageResource(bundle.getInt("header"))
             tv_nombre_pelicula.setText(bundle.getString("titulo"))
             tv_pelicula_desc.setText(bundle.getString("sinopsis"))
+        }
+
+        // Agregamos los Aciengos
+        val seatLeft: TextView = findViewById(R.id.seatLeft)
+        seatLeft.text = "20 seats available"
+
+        val buyTickets: Button = findViewById(R.id.buyTickets)
+        buyTickets.setOnClickListener {
+            val intent = Intent(this, SeatSelection::class.java)
+
+            if (bundle != null) {
+                intent.putExtra("name", bundle.getString("titulo"))
+            }
+
+            startActivity(intent)
         }
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
